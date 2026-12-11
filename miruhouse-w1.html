@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미루하우스 1주차 관리 리포트 · (주)본질을더하다</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #152a45;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-tx: #166534;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+      --red-bg: #fee2e2;
+      --red-tx: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-bar {
+      height: 6px;
+      background: var(--navy);
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+    .meta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .quote-box {
+      border-left: 3px solid var(--navy);
+      padding: 4px 0 4px 14px;
+      color: #334155;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .summary-left { display: flex; align-items: center; gap: 14px; }
+    .week-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .summary-text { font-size: 13.5px; color: #334155; }
+    .summary-text strong { color: #0f172a; }
+    .section { margin-bottom: 34px; }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-desc { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: #334155;
+      font-weight: 700;
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-tx); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-tx); }
+    .pill-red { background: var(--red-bg); color: var(--red-tx); }
+    .shot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .shot-box img {
+      width: 100%;
+      display: block;
+    }
+    .shot-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .clip-card {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    .clip-card a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .check-row strong { color: #0f172a; }
+    .check-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .footer-banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .footer-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .footer-banner p { font-size: 13px; color: #cbd5e1; }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .page { padding: 36px 40px 64px; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="page">
+    <div class="meta-head">
+      <span>미루하우스 · 1개월 집중 관리 1주차 리포트</span>
+      <span>(주)본질을더하다</span>
+    </div>
+
+    <div class="eyebrow">NAVER PLACE · WEEKLY MANAGEMENT REPORT</div>
+    <h1>미루하우스</h1>
+    <div class="subtitle">1개월 집중 관리 · 1주차 보고 (2026.12.10 ~ 2026.12.16)</div>
+
+    <div class="quote-box">
+      첫날 전달드린 종합 진단 리포트의 실행 항목과 함께, 이번 주 플레이스 현황·클립 수집 내역·타겟 키워드 시장 크기를 정리했습니다.
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-left">
+        <div class="week-badge">1 / 4주차</div>
+        <div class="summary-text">
+          <strong>이번 주 핵심 점검</strong><br />
+          진단서 숙제(민박→펜션 변경·예약 동선) 확인 및 플레이스 클립 1건 확보
+        </div>
+      </div>
+      <span class="pill pill-amber">보고 예정일 2026.12.18(금)</span>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">1</span> 진단 리포트 체크리스트 반영 현황</div>
+      <div class="sec-desc">12월 10일 진단 리포트에서 안내드린 우선 수정 항목의 현재 화면 기준 반영 상태입니다.</div>
+      <div class="check-row">
+        <div>
+          <strong>1. 민박에서 펜션으로 업종 변경</strong>
+          <div class="check-sub">현재 플레이스 상단 표기가 '민박'으로 유지 중입니다. 실시간 예약·펜션 필터 노출을 위해 변경 신청 확인이 필요합니다.</div>
+        </div>
+        <span class="pill pill-red">미반영</span>
+      </div>
+      <div class="check-row">
+        <div>
+          <strong>2. 외부 예약 링크 vs 네이버 직접예약</strong>
+          <div class="check-sub">현재 외부 예약 링크(finestay.ai)가 연결되어 있으며, 네이버 직접예약·쿠폰·소식 활성화가 남아 있습니다.</div>
+        </div>
+        <span class="pill pill-amber">확인 필요</span>
+      </div>
+      <div class="check-row">
+        <div>
+          <strong>3. 플레이스 대표 사진 및 기본 안내</strong>
+          <div class="check-sub">0507 안심번호·길찾기·찾아가는길 안내는 정상 노출 중입니다.</div>
+        </div>
+        <span class="pill pill-green">정상 노출</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">2</span> 타겟 키워드 시장 크기 (월간 검색량)</div>
+      <div class="sec-desc">미루하우스 상권에서 유입을 목표로 잡은 핵심·세부 키워드의 월간 검색 규모입니다.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>타겟 키워드</th>
+            <th>월간 검색량</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>제주 펜션</strong></td><td>8,740건</td><td>대형 지역 키워드 (진단 기준)</td></tr>
+          <tr><td><strong>서귀포펜션</strong></td><td>2,460건</td><td>핵심 상권 메인 (진단 기준)</td></tr>
+          <tr><td><strong>서귀포독채펜션</strong></td><td>API 연동 대기</td><td>독채 필터 집중 타겟</td></tr>
+          <tr><td><strong>서귀포단체펜션</strong></td><td>API 연동 대기</td><td>6인 기준·최대 정원 타겟</td></tr>
+          <tr><td><strong>서귀포감성펜션</strong></td><td>API 연동 대기</td><td>외관·바다 뷰 타겟</td></tr>
+          <tr><td><strong>서귀포가족펜션</strong></td><td>API 연동 대기</td><td>전용 마당·독채 가족 타겟</td></tr>
+          <tr><td><strong>대정 펜션</strong></td><td>160건</td><td>인접 읍면 세부 키워드 (진단 기준)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">3</span> 현재 플레이스 실제 화면</div>
+      <div class="sec-desc">2026년 12월 11일 기준 네이버 플레이스 실제 노출 화면입니다.</div>
+      <div class="shot-box">
+        <img src="assets/miruhouse-w1/place_home.png" alt="미루하우스 네이버 플레이스 홈 화면" />
+        <div class="shot-cap">미루하우스 네이버 플레이스 홈 — 현재 업종 '민박', 리뷰 16건, 0507 번호 및 외부 예약 링크 표시 상태</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">4</span> 네이버 플레이스 클립 수집 내역</div>
+      <div class="sec-desc">플레이스 내 등록된 클립을 자동으로 확인해 정리했습니다.</div>
+      <div class="clip-card">
+        <span class="pill pill-green">클립 1건 확인</span>
+        <div style="margin-top:8px; font-weight:700; font-size:14px;">#오늘여기클립 설랑살랑 바람이부는 재주도</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">작성자: 43yn9ouu0j · 미루하우스 플레이스 연동 클립</div>
+        <a href="https://m.naver.com/shorts/?seedMediaId=02BF0B0486F21A759DC159498E28E4722CA9&serviceType=CLIP" target="_blank">클립 바로 보기 ↗</a>
+      </div>
+      <div class="shot-box">
+        <img src="assets/miruhouse-w1/place_clip.png" alt="미루하우스 클립 섹션" />
+        <div class="shot-cap">플레이스 내 클립 섹션 노출 화면</div>
+      </div>
+      <div class="shot-box">
+        <img src="assets/miruhouse-w1/clip_view.png" alt="미루하우스 클립 재생 화면" />
+        <div class="shot-cap">실제 클립 재생 화면 캡처</div>
+      </div>
+    </div>
+
+    <div class="footer-banner">
+      <h3>다음 주(2주차)에는 클립 3건 추가와 대표사진·객실 정보 점검이 이어집니다.</h3>
+      <p>진단 리포트의 '민박 → 펜션' 업종 변경 신청이 완료되시면 바로 알려주세요. 변경 반영에 맞춰 2주차 키워드·사진 세팅을 이어서 진행하겠습니다.</p>
+    </div>
+
+    <div class="footer-meta">
+      <span>(주)본질을더하다 본부장</span>
+      <span>2026.12.11 · 1주차 샘플 리포트</span>
+    </div>
+  </div>
+</body>
+</html>
