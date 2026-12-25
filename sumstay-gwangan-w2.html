@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>숨스테이 광안 2주차 관리 리포트 · (주)본질을더하다</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #152a45;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-tx: #166534;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+      --red-bg: #fee2e2;
+      --red-tx: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-bar { height: 6px; background: var(--navy); }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+    .meta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+    .quote-box {
+      border-left: 3px solid var(--navy);
+      padding: 4px 0 4px 14px;
+      color: #334155;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .summary-left { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .week-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .summary-text { font-size: 13.5px; color: #334155; }
+    .summary-text strong { color: #0f172a; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 12px 10px;
+    }
+    .kpi .k-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi .k-value { font-size: 19px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    .kpi .k-value small { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi .k-sub { font-size: 11px; margin-top: 4px; color: var(--muted); }
+    .kpi.alert { border-color: #fecaca; background: #fff7f7; }
+    .kpi.alert .k-value { color: #b91c1c; }
+    .kpi.ok .k-value { color: #15803d; }
+    .section { margin-bottom: 34px; }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-desc { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+    .sub-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td strong { color: #0f172a; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-tx); }
+    .td-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-tx); }
+    .pill-red { background: var(--red-bg); color: var(--red-tx); }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+    .note strong { color: #92400e; }
+    .note.gray {
+      background: var(--surface);
+      border-color: var(--border);
+      color: #475569;
+    }
+    .note.red {
+      background: #fff7f7;
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+    .note.red strong { color: #991b1b; }
+    .shot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .shot-box img { width: 100%; display: block; }
+    .shot-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .shot-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shot-center img { max-width: 380px; margin: 0 auto; }
+    .clip-card {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    .clip-card a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .check-row .chk {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+    .check-row strong { color: #0f172a; }
+    .check-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .footer-banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .footer-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .footer-banner p { font-size: 13px; color: #cbd5e1; }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .page { padding: 36px 40px 64px; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    }
+    @media (max-width: 420px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .shot-2col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="page">
+    <div class="meta-head">
+      <span>숨스테이 광안 · 1개월 집중 관리 2주차 리포트</span>
+      <span>(주)본질을더하다</span>
+    </div>
+
+    <div class="eyebrow">NAVER PLACE · WEEKLY MANAGEMENT REPORT</div>
+    <h1>숨스테이 광안</h1>
+    <div class="subtitle">1개월 집중 관리 · 2주차 (2026.12.19 ~ 12.25) · 12.25 보고</div>
+
+    <div class="quote-box">
+      12.25 오전에 플레이스를 열어 2주차 점검을 하려 했지만, <strong>플레이스 주소(placeId 3932359739)가 “요청하신 페이지를 찾을 수 없습니다”(404)</strong> 로 열리지 않았습니다.
+      네이버지도 검색에서도 ‘숨스테이 광안’이 나오지 않아, 오늘은 <strong>플레이스 접속 상태</strong>와 <strong>클립 검색으로 확인되는 범위</strong>만 점검했습니다. <strong>예약 전환 평가는 네이버 예약 기준</strong>입니다.
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-left">
+        <div class="week-badge">2 / 4주차</div>
+        <div class="summary-text">
+          <strong>이번 주 핵심 결론 — 플레이스 페이지가 404로 열리지 않습니다 (최우선 확인 필요)</strong><br />
+          12.23까지 정상 노출되던 <strong>숨스테이 광안 플레이스 페이지가 오늘 404</strong>로 뜨고, <strong>네이버지도 검색에도 나오지 않습니다</strong>. 09:45~09:59 사이 모바일·PC·naver.me 링크로 여러 차례 확인했지만 모두 같은 결과였습니다.
+          클립 검색에서는 <strong>12.22 게시된 첫 클립 1건</strong>(bj869f21jf)만 확인됐고 <strong>신규(3차) 클립은 없습니다</strong>.
+          <strong>사장님센터에서 플레이스 상태(노출·영업 상태·삭제 여부)를 먼저 확인해 주셔야</strong> 2주차 점검을 이어갈 수 있습니다.
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi alert">
+          <div class="k-label">플레이스 접속</div>
+          <div class="k-value">404</div>
+          <div class="k-sub">페이지 찾을 수 없음 · 지도 검색 0건</div>
+        </div>
+        <div class="kpi alert">
+          <div class="k-label">클립 (2주차 목표 3건)</div>
+          <div class="k-value">1<small> / 3건</small></div>
+          <div class="k-sub">12.22 첫 클립 1건 · 3차 확인 불가</div>
+        </div>
+        <div class="kpi alert">
+          <div class="k-label">네이버 예약</div>
+          <div class="k-value">미개설</div>
+          <div class="k-sub">12.23 기준 · 오늘은 확인 불가</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note gray" style="margin-bottom:24px;">
+      <strong>12.23 점검 대비 달라진 점</strong><br />
+      · <strong>12.23 상태(참고)</strong> — 업종 ‘생활형숙박시설’ · 방문자 리뷰 0건 · 대표 키워드 광안리숙소·광안리펜션·광안리 · 클립 1건(bj869f21jf, 12.22 게시) · 네이버 예약 미개설(전화 0507-1446-3484만 노출)<br />
+      · <strong>12.25 오늘</strong> — 플레이스 주소가 404(페이지 주소 변경 혹은 삭제 안내) · 네이버지도에서 ‘숨스테이 광안’/‘숨스테이’ 검색에 해당 업체 없음 · 홈·객실·사진·리뷰·예약 화면 모두 확인 불가<br />
+      · 클립 검색에는 기존 1건(bj869f21jf · 2일 전 · 조회 3)만 그대로 — 신규 클립 없음
+    </div>
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">1</span> 플레이스 접속 상태 — 404 (최우선 확인)</div>
+      <div class="sec-desc">
+        네이버 플레이스 주소와 네이버지도 검색을 12.25 오전에 확인했습니다. 아래 화면은 실제로 열린 화면을 그대로 캡처한 것입니다.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>점검 항목</th>
+            <th>현재 상태 (2026.12.25)</th>
+            <th>판단</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>플레이스 주소</strong></td>
+            <td><strong>m.place.naver.com/place/3932359739/home</strong> · pcmap 동일 주소 · <strong>naver.me/x52XnuOQ</strong> 모두 “요청하신 페이지를 찾을 수 없습니다.” (주소가 변경 혹은 삭제)</td>
+            <td><span class="pill pill-red">404 · 접속 불가</span></td>
+          </tr>
+          <tr>
+            <td><strong>네이버지도 검색</strong></td>
+            <td>‘숨스테이 광안’ 검색 결과 없음 · ‘숨스테이’ 검색에도 해당 업체 없음(제주·중구·태안 등의 다른 업체만 노출)</td>
+            <td><span class="pill pill-red">노출 안 됨</span></td>
+          </tr>
+          <tr>
+            <td><strong>클립 검색</strong></td>
+            <td>‘숨스테이 광안’ 클립 검색에 <strong>기존 1건</strong>(bj869f21jf · 2일 전 · 조회 3 · #광안리펜션 등 5개 해시태그)만 노출</td>
+            <td><span class="pill pill-amber">기존 1건만 확인</span></td>
+          </tr>
+          <tr>
+            <td><strong>홈 · 객실 · 사진 · 리뷰</strong></td>
+            <td>플레이스 페이지 접속 불가로 <strong>오늘은 확인 불가</strong> (12.23 기준: 방문자 리뷰 0 · 업종 ‘생활형숙박시설’ · 객실 탭 없음 · 대표 키워드 3개)</td>
+            <td><span class="pill pill-amber">확인 불가</span></td>
+          </tr>
+          <tr>
+            <td><strong>네이버 예약</strong></td>
+            <td>오늘은 확인 불가 · 12.23 기준 <strong>미개설</strong>(전화 0507-1446-3484만 노출)</td>
+            <td><span class="pill pill-red">미개설(12.23 기준)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note red">
+        <strong>대표님 확인 부탁드립니다 — 플레이스가 열리지 않습니다</strong><br />
+        12.23까지 정상이던 플레이스 페이지가 12.25 오전 현재 <strong>404</strong>이고 네이버지도 검색에도 나오지 않습니다. <strong>네이버 플레이스 사장님센터</strong>에서 업체 상태(영업 중/예약·노출 상태, 최근 수정 내역, 삭제·비공개 전환 여부)를 먼저 확인해 주세요.<br />
+        사장님센터에서 정상으로 보이는데도 페이지가 열리지 않으면 <strong>네이버 플레이스 고객센터에 문의</strong>해 주시고, 복구되면 바로 다시 점검해 리포트에 반영하겠습니다.
+      </div>
+
+      <div class="shot-box">
+        <img src="assets/sumstay-gwangan-w2/place_404.png" alt="숨스테이 광안 플레이스 404 화면" />
+        <div class="shot-cap">플레이스 주소(placeId 3932359739) 접속 화면(09:52) — “요청하신 페이지를 찾을 수 없습니다. 방문하시려는 페이지의 주소가 잘못 입력되었거나, 페이지의 주소가 변경 혹은 삭제되어 요청하신 페이지를 찾을 수 없습니다.”</div>
+      </div>
+      <div class="shot-box">
+        <img src="assets/sumstay-gwangan-w2/map_search_empty.png" alt="네이버지도 숨스테이 검색 결과" />
+        <div class="shot-cap">네이버지도 ‘숨스테이’ 검색(09:52) — 숨스테이(제주)·숨스테이(부산 중구)·그리다숨 스테이 등 다른 업체만 나오고 <strong>‘숨스테이 광안’은 없습니다</strong>. ‘숨스테이 광안’으로 검색해도 결과가 없습니다.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">2</span> 2주차 클립 현황 (목표 3건)</div>
+      <div class="sec-desc">
+        플레이스 페이지가 열리지 않아 클립 탭은 확인하지 못했고, 네이버 클립 검색으로 확인되는 범위만 기록했습니다. <strong>12.22 게시된 1건 외에 신규 클립은 확인되지 않았습니다.</strong>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>구분</th><th>일정</th><th>상태</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1차 클립</strong></td><td>2026.12.21 예정</td><td><span class="pill pill-amber">미게시(12.21 확인)</span></td></tr>
+          <tr><td><strong>2차 클립</strong></td><td>2026.12.23 → 12.22 게시</td><td><span class="pill pill-green">게시 완료</span></td></tr>
+          <tr><td><strong>3차 클립</strong></td><td>2026.12.25 → 확인 불가</td><td><span class="pill pill-red">신규 없음</span></td></tr>
+          <tr><td><strong>확인된 클립</strong></td><td>12.22 게시 1건 (bj869f21jf)</td><td><span class="pill pill-amber">2주차 1/3건</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="clip-card">
+        <span class="pill pill-green">2차 클립 (12.22 게시 · 유일하게 확인된 클립)</span>
+        <div style="margin-top:8px; font-weight:700; font-size:14px;">#광안리펜션 #광안리커플펜션 #광안리감성펜션 #광안리프라이빗펜션 #광안리가족펜션</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">작성 계정 bj869f21jf · 0:20 · ‘AI 활용’ 표시 · 숨스테이 광안 장소 태그 · 조회 3</div>
+        <a href="https://m.naver.com/shorts/?seedMediaId=1684EBABE6C5ACE2A857963C514D12692D74&amp;serviceType=CLIP" target="_blank" rel="noopener">클립 바로 보기 ↗</a>
+      </div>
+
+      <div class="shot-box">
+        <img src="assets/sumstay-gwangan-w2/clip_search.png" alt="네이버 클립 검색 숨스테이 광안" />
+        <div class="shot-cap">네이버 클립 검색 ‘숨스테이 광안’(09:56) — bj869f21jf · 2일 전 · 조회 3 클립 1건만 노출(신규 클립 없음)</div>
+      </div>
+
+      <div class="note">
+        <strong>2주차 클립이 1/3건에 머물러 있습니다.</strong> 12.22에 올라온 첫 클립 1건 외에 1차(12.21)·3차(12.25)는 확인되지 않았습니다. 플레이스 상태가 복구되는 대로 클립 탭에서 실제 등록 건수를 다시 확인하겠습니다.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">3</span> 대표사진 · 객실 정보 · 유입 키워드 점검</div>
+      <div class="note gray">
+        플레이스 페이지가 404로 열리지 않아 <strong>대표사진·객실 정보·리뷰·유입 키워드 화면은 오늘 확인하지 못했습니다.</strong> 아래에는 12.23까지 확인해 둔 상태와, 공개 정보로 확인할 수 있는 검색량만 정리했습니다.
+      </div>
+
+      <div class="sub-title">오늘 확인 불가 항목 (12.23 기준 상태)</div>
+      <table>
+        <thead><tr><th>항목</th><th>12.23까지 확인된 상태</th><th>오늘</th></tr></thead>
+        <tbody>
+          <tr><td><strong>대표사진 · 사진</strong></td><td>업체 사진만 필터 ‘업체’(클립 필터 12.22 신설) · 대표 키워드 광안리숙소·광안리펜션·광안리</td><td><span class="pill pill-amber">확인 불가</span></td></tr>
+          <tr><td><strong>객실 정보</strong></td><td>객실 탭·요금 없음(가격 ‘변동’) · 소개글에 201호(기준 2·최대 4) / 202호(기준 2·최대 2) 안내만</td><td><span class="pill pill-amber">확인 불가</span></td></tr>
+          <tr><td><strong>리뷰</strong></td><td>방문자 리뷰 0건 · 체크인 17:00 · 체크아웃 12:00 · 주차 불가(보성민영주차장 1박 1대 2만 원)</td><td><span class="pill pill-amber">확인 불가</span></td></tr>
+          <tr><td><strong>네이버 예약</strong></td><td>미개설 — 예약 버튼 없이 전화(0507-1446-3484)만 노출</td><td><span class="pill pill-red">미개설(12.23 기준)</span></td></tr>
+          <tr><td><strong>업종</strong></td><td>‘생활형숙박시설’ — 계약 키워드(커플·감성·프라이빗·가족) 대표 키워드 없음</td><td><span class="pill pill-amber">확인 불가</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-title">타겟 키워드 5개 월간 검색량 추이 (2026.12.25 재조회)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>타겟 키워드</th>
+            <th>12.18 조회</th>
+            <th>12.25 조회</th>
+            <th>PC · 모바일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>광안리펜션</strong></td><td>2,490회</td><td><strong>2,820회</strong></td><td>PC 560 · 모바일 2,260</td></tr>
+          <tr><td><strong>광안리가족펜션</strong></td><td>40회</td><td><strong>40회</strong></td><td>PC 10회 미만 · 모바일 30</td></tr>
+          <tr><td><strong>광안리커플펜션</strong></td><td>10회 미만</td><td><strong>10회 미만</strong></td><td>PC·모바일 모두 10회 미만</td></tr>
+          <tr><td><strong>광안리감성펜션</strong></td><td>10회 미만</td><td><strong>10회 미만</strong></td><td>PC·모바일 모두 10회 미만</td></tr>
+          <tr><td><strong>광안리프라이빗펜션</strong></td><td>10회 미만</td><td><strong>10회 미만</strong></td><td>PC·모바일 모두 10회 미만 (경쟁도 낮음)</td></tr>
+        </tbody>
+      </table>
+      <div class="note gray">
+        <strong>5개 합계 약 2,920회 — 12.18(약 2,550회) 대비 +370회(+14.5%)로 늘었습니다.</strong> ‘광안리펜션’(2,820회) 한 개가 사실상 전부(97%)이고 나머지 4개는 10회 안팎입니다. 10회 미만 키워드는 10회로 계산했습니다(PC 약 600·모바일 약 2,320, 모바일 약 79%).
+        <br /><span style="font-size:12px; color:#64748b;">출처: 네이버 검색광고 키워드도구 · 2026.12.25 09:50 조회 · 월간 검색수(PC·모바일) 기준</span>
+      </div>
+      <div class="note gray">
+        <strong>관리자 전용 ‘실제 유입 키워드’는 외부에서 볼 수 없습니다.</strong> 플레이스가 복구되면 사장님센터 &gt; 통계 &gt; 유입 키워드 화면을 캡처해 주세요. 다음 리포트에 반영하겠습니다.
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">4</span> 이번 주 실행 체크리스트</div>
+      <div class="sec-desc">위에서부터 순서대로 진행해 주세요. 1번(플레이스 상태 확인)이 가장 급합니다.</div>
+
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>1. 플레이스 상태 확인 — 페이지가 404 · 지도 검색에도 없음</strong>
+          <div class="check-sub">네이버 플레이스 사장님센터에서 업체 상태(영업·노출·예약 상태, 최근 수정 내역)를 확인해 주세요. 정상으로 보이면 네이버 플레이스 고객센터에 문의해 주세요. (가장 급함)</div>
+        </div>
+        <span class="pill pill-red">최우선</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>2. 네이버 예약 개설 (플레이스 복구 후)</strong>
+          <div class="check-sub">12.23 기준 아직 미개설로, 예약 버튼 없이 전화 0507-1446-3484만 노출됩니다. 예약 전환 평가는 네이버 예약 기준이라 <strong>네이버 예약은 꼭 만들어 주셔야 합니다.</strong> 201호·202호, 요금, 체크인 17:00·체크아웃 12:00, 기준/최대 인원을 등록해 주세요.</div>
+        </div>
+        <span class="pill pill-red">최우선</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>3. 클립 3차 게시 — 2주차 목표 3건 중 1건만 확인</strong>
+          <div class="check-sub">12.22 첫 클립 1건(bj869f21jf) 외에 1차(12.21)·3차(12.25)가 확인되지 않았습니다. 타겟 키워드 5개 해시태그와 숨스테이 광안 장소 태그를 넣어 올려 주세요.</div>
+        </div>
+        <span class="pill pill-red">이번 주</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>4. 업종 ‘생활형숙박시설 → 펜션’ 변경 · 대표 키워드 추가</strong>
+          <div class="check-sub">12.23 기준 업종이 ‘생활형숙박시설’이고 대표 키워드는 광안리숙소·광안리펜션·광안리 3개뿐입니다. 광안리커플펜션·광안리감성펜션·광안리프라이빗펜션·광안리가족펜션을 추가해 주세요.</div>
+        </div>
+        <span class="pill pill-amber">이번 주</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>5. 객실 201호·202호·요금 등록</strong>
+          <div class="check-sub">객실 탭·요금이 없어(가격 ‘변동’) 소개글에만 객실 설명이 있습니다. 12.23 기준 기준인원·추가요금(3인부터 1인당 2만 원) 안내만 있습니다.</div>
+        </div>
+        <span class="pill pill-amber">이번 주</span>
+      </div>
+      <div class="check-row" style="border-bottom:none">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>6. 사장님센터 &gt; 통계 &gt; 유입 키워드 확인해 공유</strong>
+          <div class="check-sub">관리자 전용 유입 키워드 데이터는 외부에서 볼 수 없습니다. 플레이스 복구 후 화면을 캡처해 주시면 3주차 리포트에 반영하겠습니다.</div>
+        </div>
+        <span class="pill pill-amber">3주차</span>
+      </div>
+    </div>
+
+    <div class="footer-banner">
+      <h3>플레이스 페이지가 열리지 않아 오늘은 상세 점검이 어렵습니다. 사장님센터에서 상태를 먼저 확인해 주시고, 복구되면 바로 다시 점검해 리포트에 반영하겠습니다.</h3>
+      <p>상태 확인이 되거나 화면이 안 열릴 때의 캡처가 있으면 카톡·전화로 알려 주세요.</p>
+    </div>
+
+    <div class="footer-meta">
+      <span>(주)본질을더하다 본부장</span>
+      <span>2026.12.25 오전 9시 45분~9시 59분 · 2주차 리포트 (화면 캡처 09:52~09:56 · 검색량 09:50 재조회 기준)</span>
+    </div>
+  </div>
+</body>
+</html>

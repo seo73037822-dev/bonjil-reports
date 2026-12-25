@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>남해해온 2주차 관리 리포트 · (주)본질을더하다</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #152a45;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-tx: #166534;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+      --red-bg: #fee2e2;
+      --red-tx: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-bar { height: 6px; background: var(--navy); }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+    .meta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+    .quote-box {
+      border-left: 3px solid var(--navy);
+      padding: 4px 0 4px 14px;
+      color: #334155;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .summary-left { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .week-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .summary-text { font-size: 13.5px; color: #334155; }
+    .summary-text strong { color: #0f172a; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 12px 10px;
+    }
+    .kpi .k-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi .k-value { font-size: 19px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    .kpi .k-value small { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi .k-sub { font-size: 11px; margin-top: 4px; color: var(--muted); }
+    .kpi.alert { border-color: #fecaca; background: #fff7f7; }
+    .kpi.alert .k-value { color: #b91c1c; }
+    .kpi.ok .k-value { color: #15803d; }
+    .section { margin-bottom: 34px; }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-desc { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+    .sub-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td strong { color: #0f172a; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-tx); }
+    .td-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-tx); }
+    .pill-red { background: var(--red-bg); color: var(--red-tx); }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+    .note strong { color: #92400e; }
+    .note.gray {
+      background: var(--surface);
+      border-color: var(--border);
+      color: #475569;
+    }
+    .note.red {
+      background: #fff7f7;
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+    .note.red strong { color: #991b1b; }
+    .shot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .shot-box img { width: 100%; display: block; }
+    .shot-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .shot-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shot-center img { max-width: 380px; margin: 0 auto; }
+    .clip-card {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    .clip-card a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .check-row .chk {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+    .check-row strong { color: #0f172a; }
+    .check-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .footer-banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .footer-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .footer-banner p { font-size: 13px; color: #cbd5e1; }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .page { padding: 36px 40px 64px; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    }
+    @media (max-width: 420px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .shot-2col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="page">
+    <div class="meta-head">
+      <span>남해해온 · 1개월 집중 관리 2주차 리포트</span>
+      <span>(주)본질을더하다</span>
+    </div>
+
+    <div class="eyebrow">NAVER PLACE · WEEKLY MANAGEMENT REPORT</div>
+    <h1>남해해온</h1>
+    <div class="subtitle">1개월 집중 관리 · 2주차 (2026.12.19 ~ 12.25) · 12.25 보고</div>
+
+    <div class="quote-box">
+      이번 주는 <strong>2주차 클립(목표 3건) 진행 현황</strong>, <strong>네이버 예약·객실 정보(연말·연초 예약 가능일)</strong>, <strong>대표사진·객실 정보</strong>, 확인 가능한 <strong>유입 키워드 공개 정보</strong>를 실제 플레이스·네이버 예약 화면으로 점검했습니다.
+      아래 화면은 모두 2026.12.25 오전 9시 48분~9시 54분에 직접 캡처한 실제 화면입니다. <strong>예약 전환 평가는 네이버 예약 기준</strong>입니다.
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-left">
+        <div class="week-badge">2 / 4주차</div>
+        <div class="summary-text">
+          <strong>이번 주 핵심 결론 — 2주차 클립 3/3건 완성! 네이버 예약도 연말·연초 예약 가능 확인</strong><br />
+          12.24 저녁 <strong>3차 클립</strong>(qolnpxsm7g)이 올라와 <strong>2주차 클립 목표 3건</strong>이 모두 채워졌습니다(1차 12.19 · 2차 12.22 · 3차 12.24).
+          <strong>네이버 예약</strong>은 12.25~30, 1월 4~8·10~14·17~31 등 <strong>연말·연초 대부분 예약 가능</strong>합니다(12.31~1.3 · 1.9 · 1.15~16 불가).
+          남은 과제는 <strong>대표 키워드 등록</strong>과 <strong>연말·연초 남은 날짜의 예약 가능일 정리</strong>입니다.
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi ok">
+          <div class="k-label">클립 (2주차 목표 3건)</div>
+          <div class="k-value">3<small> / 3건</small></div>
+          <div class="k-sub">1차 12.19 · 2차 12.22 · 3차 12.24</div>
+        </div>
+        <div class="kpi ok">
+          <div class="k-label">네이버 예약</div>
+          <div class="k-value">개설 · 예약 가능</div>
+          <div class="k-sub">12.25~30 · 1월 대부분 가능</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">리뷰</div>
+          <div class="k-value">2<small>건</small></div>
+          <div class="k-sub">방문자 1 · 블로그 1 (변동 없음)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note gray" style="margin-bottom:24px;">
+      <strong>12.23 점검 대비 달라진 점 (12.25 오전 재확인)</strong><br />
+      · <strong>3차 클립 게시 → 2주차 클립 3/3건 완성</strong> — 12.24 저녁(약 18:50, ‘15시간 전’) 계정 qolnpxsm7g로 신규 클립 게시(0:20 · 타겟 키워드 5개 해시태그 · AI 활용 · 남해해온 장소 태그). 플레이스 클립 탭 4건<br />
+      · <strong>네이버 예약 달력</strong> — 12.25~30 선택 가능(25~26일 450,000원, 27~30일 350,000원), 12.31~1.3 불가. 1월은 4~8·10~14·17~31 등 대부분 가능(1~3·9·15~16 불가)<br />
+      · 그대로: 소식 ‘가족·단체 예약 전 안내’ 1건 · 업종 ‘새로오픈 펜션’ · 리뷰 2건 · 정보 탭 대표 키워드 없음<br />
+      · 검색량 12.25 재조회 5개 합계 <strong>약 21,690회</strong>(12.18 약 20,820회 대비 +870회, +4.2%)
+    </div>
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">1</span> 네이버 예약 · 객실 전환 점검 — 연말·연초 예약 가능 확인</div>
+      <div class="sec-desc">
+        네이버 플레이스(placeId 2069471220)와 네이버 예약 페이지(booking.naver.com/booking/3/bizes/1797397/items/8304348)를 12.25 오전에 다시 열어 손님이 보는 화면을 그대로 확인했습니다. <strong>예약 전환 평가는 네이버 예약 기준</strong>입니다.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>점검 항목</th>
+            <th>현재 상태 (2026.12.25)</th>
+            <th>판단</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>네이버 예약</strong></td>
+            <td>홈 상단 <strong>‘객실예약’ 버튼이 네이버 예약</strong>으로 연결 · 객실 탭 ‘독채풀빌라’ 카드에서 예약</td>
+            <td><span class="pill pill-green">개설 확인</span></td>
+          </tr>
+          <tr>
+            <td><strong>예약 달력 — 12월</strong></td>
+            <td>12.25~30 <strong>선택 가능</strong> (12.25~26일 450,000원 · 12.27~30일 350,000원) · 12.31 불가</td>
+            <td><span class="pill pill-green">예약 가능</span></td>
+          </tr>
+          <tr>
+            <td><strong>예약 달력 — 1월</strong></td>
+            <td>1.4~8 · 1.10~14 · 1.17~31 <strong>선택 가능</strong> (대부분 350,000원, 일부 주말·연휴 450,000~550,000원)<br />1.1~3(새해 연휴) · 1.9 · 1.15~16 불가</td>
+            <td><span class="pill pill-green">대부분 가능</span></td>
+          </tr>
+          <tr>
+            <td><strong>객실 등록</strong></td>
+            <td><strong>독채풀빌라 1개</strong> — 350,000~550,000원 · 독채 · 기준 8인(최대 15인) · 침실 2·침대 2·욕실 3 · 최소 1박 · 네이버페이</td>
+            <td><span class="pill pill-green">정상</span></td>
+          </tr>
+          <tr>
+            <td><strong>추가 요금</strong></td>
+            <td>기준 8인 초과 1인당 30,000원 · 바베큐 30,000원 · 냉수풀 30,000원 · 미온수 50,000원 · 온수풀 80,000원 · 스파 무료</td>
+            <td><span class="pill pill-green">안내됨</span></td>
+          </tr>
+          <tr>
+            <td><strong>플레이스 소식</strong></td>
+            <td>‘가족·단체 예약 전 안내’(5일 전) — “예약은 네이버 예약을 이용해 주세요!” 게시 유지</td>
+            <td><span class="pill pill-green">정상</span></td>
+          </tr>
+          <tr>
+            <td><strong>업종 · 편의 · 주차</strong></td>
+            <td>업종 ‘새로오픈 펜션’ · 편의 14개(풀빌라·독채·수영장·스파·단체·복층·개별바비큐·침대방·바비큐장·모던·와이파이·개별화장실·개별샤워실·가족실) · 주차 무료</td>
+            <td><span class="pill pill-green">정상</span></td>
+          </tr>
+          <tr>
+            <td><strong>체크인 · 리뷰</strong></td>
+            <td>체크인 15:00 · 체크아웃 11:00 · 리뷰 2건(방문자 1·블로그 1) 그대로</td>
+            <td><span class="pill pill-amber">리뷰 보강 필요</span></td>
+          </tr>
+          <tr>
+            <td><strong>쿠폰</strong></td>
+            <td>알림받기 고객님께 <strong>N예약 10,000원 할인 쿠폰</strong> 운영 중</td>
+            <td><span class="pill pill-green">운영 중</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>연말·연초 남은 날짜 확인 부탁드립니다.</strong> 12.31~1.3, 1.9, 1.15~16은 예약 불가로 닫혀 있습니다. 12.31~1.2는 연말 성수기 수요가 있는 날이라, 운영이 가능하다면 <strong>사장님센터 &gt; 예약 관리에서 예약 가능일로 열어 주세요</strong>. 설 연휴 기간(1.23·30, 2.5~6, 550,000원)은 요금이 높게 설정돼 있습니다.
+      </div>
+
+      <div class="sub-title">네이버 플레이스 홈 · 객실 · 소식 · 정보 (2026.12.25 09:48~09:54)</div>
+      <div class="shot-box">
+        <img src="assets/namhaehaeon-w2/place_home_mobile.png" alt="남해해온 네이버 플레이스 홈" />
+        <div class="shot-cap">플레이스 홈(09:48) — 업종 ‘새로오픈 펜션’, 리뷰 2, 상단 <strong>‘객실예약’ 버튼(네이버 예약)</strong>, 알림받기 10,000원 할인 쿠폰, 소식 ‘가족·단체 예약 전 안내’, 홈페이지 westay202.co.kr · 전화 0507-1420-5978</div>
+      </div>
+      <div class="shot-box">
+        <img src="assets/namhaehaeon-w2/place_rooms.png" alt="남해해온 플레이스 객실 탭" />
+        <div class="shot-cap">객실 탭(09:48) — <strong>독채풀빌라 350,000~550,000원</strong>(Npay+ · 독채 · 기준 8인·최대 15인 · 침실 2·침대 2·욕실 3 · 최소 1박) 1개</div>
+      </div>
+      <div class="shot-2col">
+        <div class="shot-box">
+          <img src="assets/namhaehaeon-w2/booking_cal_dec.png" alt="남해해온 네이버 예약 달력 12월" />
+          <div class="shot-cap">12월 달력(09:48) — 12.25~30 선택 가능(450,000원 / 350,000원) · 12.31 불가</div>
+        </div>
+        <div class="shot-box">
+          <img src="assets/namhaehaeon-w2/booking_cal_jan.png" alt="남해해온 네이버 예약 달력 1월" />
+          <div class="shot-cap">1월 달력(09:48) — 4~8·10~14·17~31 선택 가능 · 1~3·9·15~16 불가</div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img src="assets/namhaehaeon-w2/place_feed_notice.png" alt="남해해온 플레이스 소식" />
+        <div class="shot-cap">소식 탭(09:49) — ‘가족·단체 예약 전 안내’(5일 전) “예약은 네이버 예약을 이용해 주세요!” 게시 유지</div>
+      </div>
+      <div class="shot-box">
+        <img src="assets/namhaehaeon-w2/place_info.png" alt="남해해온 플레이스 정보 탭" />
+        <div class="shot-cap">정보 탭(09:54) — 소개글·체크인 15:00·체크아웃 11:00·편의시설 14개·주차 무료. 대표 키워드 항목은 없습니다.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">2</span> 2주차 클립 현황 (목표 3건) — 3/3건 완성</div>
+      <div class="sec-desc">
+        2주차 클립 목표 3건이 모두 게시됐습니다. 1차(12.19) · 2차(12.22)에 이어 12.24 저녁 <strong>3차 클립</strong>이 같은 계정(qolnpxsm7g)으로 올라왔습니다.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>구분</th><th>일정</th><th>상태</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1차 클립</strong></td><td>2026.12.21 → 12.19 게시</td><td><span class="pill pill-green">게시 완료</span></td></tr>
+          <tr><td><strong>2차 클립</strong></td><td>2026.12.23 → 12.22 게시</td><td><span class="pill pill-green">게시 완료</span></td></tr>
+          <tr><td><strong>3차 클립</strong></td><td>2026.12.25 → 12.24 게시</td><td><span class="pill pill-green">게시 완료</span></td></tr>
+          <tr><td><strong>플레이스 등록 클립</strong></td><td>1주차 1건 + 2주차 3건</td><td><span class="pill pill-green">목표 3/3건 완성</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="clip-card">
+        <span class="pill pill-green">3차 클립 (12.24 게시 · 신규)</span>
+        <div style="margin-top:8px; font-weight:700; font-size:14px;">#남해펜션 #남해풀빌라 #남해오션뷰펜션 #남해독채펜션 #남해가족펜션</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">작성 계정 qolnpxsm7g · 0:20 · ‘AI 활용’ 표시 · 남해해온 장소 태그 · ‘15시간 전’(≈12.24 18:50) 게시 · 조회 2 · “남해펜션 고민하다가 이 집 앞에 도착했는데요”</div>
+        <a href="https://m.naver.com/shorts/?seedMediaId=4D462259EE9495BFBDF5E77B8BF50C066627&amp;serviceType=CLIP" target="_blank" rel="noopener">클립 바로 보기 ↗</a>
+      </div>
+
+      <div class="clip-card">
+        <span class="pill pill-green">2차 클립 (12.22 게시)</span>
+        <div style="margin-top:8px; font-weight:700; font-size:14px;">#남해펜션 #남해풀빌라 #남해오션뷰펜션 #남해독채펜션 #남해가족펜션</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">작성 계정 qolnpxsm7g · 0:20 · ‘AI 활용’ 표시 · 남해해온 장소 태그 · 조회 7</div>
+        <a href="https://m.naver.com/shorts/?seedMediaId=8F648476F4CF1AC9F14DCF6CE8DB0DAB15FC&amp;serviceType=CLIP" target="_blank" rel="noopener">클립 바로 보기 ↗</a>
+      </div>
+
+      <div class="clip-card">
+        <span class="pill pill-green">1차 클립 (12.19 게시)</span>
+        <div style="margin-top:8px; font-weight:700; font-size:14px;">#남해펜션 #남해풀빌라 #남해오션뷰펜션 #남해독채펜션 #남해가족펜션</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">작성 계정 qolnpxsm7g · 0:20 · ‘AI 활용’ 표시 · 남해해온 장소 태그 · 조회 18</div>
+        <a href="https://m.naver.com/shorts/?seedMediaId=45452FC300DAF7C52B8F683FFAD34F4179EF&amp;serviceType=CLIP" target="_blank" rel="noopener">클립 바로 보기 ↗</a>
+      </div>
+
+      <div class="clip-card">
+        <span class="pill pill-green">1주차 클립 1건 (참고)</span>
+        <div style="margin-top:8px; font-size:12.5px; color:#334155;">1주차 1차(12.17, cvmgpd0rz1 · A086D405…)</div>
+      </div>
+
+      <div class="shot-box">
+        <img src="assets/namhaehaeon-w2/place_clip_tab.png" alt="남해해온 플레이스 클립 탭" />
+        <div class="shot-cap">플레이스 사진 → 클립 탭(09:49) — <strong>4건</strong>: 3차 클립(왼쪽, qolnpxsm7g) · 2차(8F64…) · 1주차 1차(cvmgpd0rz1) · 1차(45452…)</div>
+      </div>
+      <div class="shot-box shot-center">
+        <img src="assets/namhaehaeon-w2/clip_new_view.png" alt="남해해온 3차 클립 재생 화면" />
+        <div class="shot-cap">3차 클립 실제 화면(09:49) — 타겟 키워드 5개 해시태그 + 남해해온 장소 태그 + ‘AI 활용’ · 계정 qolnpxsm7g · “남해펜션 고민하다가 이 집 앞에 도착했는데요”</div>
+      </div>
+      <div class="shot-2col">
+        <div class="shot-box">
+          <img src="assets/namhaehaeon-w2/clip_profile.png" alt="qolnpxsm7g 클립 프로필" />
+          <div class="shot-cap">계정 qolnpxsm7g 프로필(09:50) — 콘텐츠 3개: 3차(15시간 전, 조회 2) · 2차(2일 전, 조회 7) · 1차(6일 전, 조회 18)</div>
+        </div>
+        <div class="shot-box">
+          <img src="assets/namhaehaeon-w2/clip_search.png" alt="네이버 클립 검색 남해해온" />
+          <div class="shot-cap">네이버 클립 검색 ‘남해해온’(09:50) — 3차 클립이 최상단(qolnpxsm7g · 15시간 전 · 조회 3)에 색인됨</div>
+        </div>
+      </div>
+
+      <div class="note gray">
+        <strong>2주차 클립 목표 3건이 모두 채워졌습니다.</strong> 1차 12.19 · 2차 12.22 · 3차 12.24 — 세 건 모두 타겟 키워드 5개 해시태그와 남해해온 장소 태그, ‘AI 활용’ 표시를 달고 올라왔습니다. 다음 주(3주차) 목표 2건도 같은 템포로 이어가겠습니다.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">3</span> 대표사진 · 객실 정보 점검</div>
+      <div class="sec-desc">
+        플레이스 사진 탭과 정보 탭을 12.25 오전에 직접 열어 확인했습니다.
+      </div>
+
+      <div class="sub-title">대표사진 · 사진 구성</div>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>확인 내용</th><th>판단</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>대표(첫) 사진</strong></td>
+            <td>홈 첫 사진이 <strong>월포해수욕장·바다 전망 항공샷</strong>, 두 번째가 <strong>수영장</strong> — 오션뷰·풀빌라 강점이 바로 보임</td>
+            <td><span class="pill pill-green">양호</span></td>
+          </tr>
+          <tr>
+            <td><strong>사진 구성</strong></td>
+            <td>업체 사진 <strong>14장</strong> · 클립 4건 · 방문자 리뷰 사진 <strong>22장</strong></td>
+            <td><span class="pill pill-green">충분</span></td>
+          </tr>
+          <tr>
+            <td><strong>방문자 사진</strong></td>
+            <td>리뷰 2건에 비해 방문자 사진이 22장으로 활발함 — 손님 시점 사진이 상단에 노출됨</td>
+            <td><span class="pill pill-green">좋음</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note gray">
+        대표사진은 바다 전망과 수영장으로 잘 잡혀 있어 <strong>교체가 필요하지 않습니다.</strong> 업체 사진 14장은 적은 편이지만 방문자 사진 22장과 클립 4건이 이를 보완하고 있습니다.
+      </div>
+
+      <div class="sub-title">객실 정보 · 소개글</div>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>확인 내용</th><th>판단</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>객실</strong></td>
+            <td>독채풀빌라 1개 — 350,000~550,000원 · 독채 · 기준 8인(최대 15인) · 침실 2·침대 2·욕실 3 · 최소 1박</td>
+            <td><span class="pill pill-green">정상</span></td>
+          </tr>
+          <tr>
+            <td><strong>소개글</strong></td>
+            <td>47평 복층 독채, 기준 8인·최대 15인, 층별 거실·침실·오션뷰 테라스, 욕실 3개, 에어컨 4대, 아기욕조·유아 식탁의자·보드게임, 주변 관광지·편의시설 안내까지 상세</td>
+            <td><span class="pill pill-green">양호</span></td>
+          </tr>
+          <tr>
+            <td><strong>추가 요금</strong></td>
+            <td>기준 8인 초과 1인당 30,000원 · 바베큐 30,000원 · 냉수풀 30,000원 · 미온수 50,000원 · 온수풀 80,000원 · 스파 무료</td>
+            <td><span class="pill pill-green">안내됨</span></td>
+          </tr>
+          <tr>
+            <td><strong>이용시간 · 주차</strong></td>
+            <td>체크인 15:00 · 체크아웃 11:00 · 주차 무료(노블리앙 타운하우스 입구 오른쪽 두 번째 건물 앞)</td>
+            <td><span class="pill pill-green">정상</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">4</span> 실제 유입 키워드 점검 (확인 가능한 공개 정보)</div>
+      <div class="note gray">
+        <strong>관리자 전용 ‘실제 유입 키워드’ 통계는 외부에서 볼 수 없습니다.</strong> 네이버 플레이스 사장님센터(통계)에만 있어 이 리포트에는 담지 못했습니다. 대신 공개 화면에서 확인한 <strong>대표 키워드·검색광고 월간 검색량·클립 해시태그</strong>를 정리했습니다. 사장님센터 &gt; 통계 &gt; 유입 키워드 화면을 캡처해 주시면 다음 주 리포트에 반영하겠습니다.
+      </div>
+
+      <div class="sub-title">대표 키워드 · 공개 노출 정보</div>
+      <table>
+        <thead><tr><th>확인 항목</th><th>결과</th><th>판단</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>대표 키워드</strong></td>
+            <td>정보 탭에 <strong>대표 키워드 항목이 없음</strong>(미등록)</td>
+            <td><span class="pill pill-amber">등록 권장</span></td>
+          </tr>
+          <tr>
+            <td><strong>클립 해시태그</strong></td>
+            <td>2주차 클립 3건 모두 타겟 키워드 5개 해시태그 포함</td>
+            <td><span class="pill pill-green">반영됨</span></td>
+          </tr>
+          <tr>
+            <td><strong>노출 현황</strong></td>
+            <td>클립 검색 ‘남해해온’에 3차 클립이 최상단 색인 · 검색 순위는 위치·개인화로 외부에서 확정 불가</td>
+            <td><span class="pill pill-amber">참고</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-title">타겟 키워드 5개 월간 검색량 추이 (2026.12.25 재조회)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>타겟 키워드</th>
+            <th>12.18 조회</th>
+            <th>12.25 조회</th>
+            <th>PC · 모바일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>남해펜션</strong></td><td>13,030회</td><td><strong>13,680회</strong></td><td>PC 2,780 · 모바일 10,900</td></tr>
+          <tr><td><strong>남해풀빌라</strong></td><td>5,850회</td><td><strong>6,050회</strong></td><td>PC 1,090 · 모바일 4,960</td></tr>
+          <tr><td><strong>남해독채펜션</strong></td><td>1,240회</td><td><strong>1,250회</strong></td><td>PC 200 · 모바일 1,050</td></tr>
+          <tr><td><strong>남해가족펜션</strong></td><td>400회</td><td><strong>410회</strong></td><td>PC 70 · 모바일 340</td></tr>
+          <tr><td><strong>남해오션뷰펜션</strong></td><td>300회</td><td><strong>300회</strong></td><td>PC 90 · 모바일 210</td></tr>
+        </tbody>
+      </table>
+      <div class="note gray">
+        <strong>5개 합계 약 21,690회 — 12.18(약 20,820회) 대비 +870회(+4.2%)로 소폭 늘었습니다.</strong> PC 약 4,230회 · 모바일 약 17,460회(모바일 약 80%), 전 키워드 경쟁도 ‘높음’. ‘남해펜션’(13,680회)과 ‘남해풀빌라’(6,050회)가 전체의 약 91%를 차지합니다.
+        <br /><span style="font-size:12px; color:#64748b;">출처: 네이버 검색광고 키워드도구 · 2026.12.25 09:50 조회 · 월간 검색수(PC·모바일) 기준</span>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section">
+      <div class="sec-title"><span class="num-badge">5</span> 이번 주 실행 체크리스트</div>
+      <div class="sec-desc">위에서부터 순서대로 진행해 주세요. 이번 주 완료: ✓ 3차 클립 12.24(목표 3/3건) · ✓ 네이버 예약·객실 등록</div>
+
+      <div class="check-row">
+        <div class="chk" style="background:var(--navy);border-color:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">✓</div>
+        <div style="flex:1">
+          <strong>1. 3차 클립(12.24) 게시 → 2주차 클립 3/3건 완성</strong>
+          <div class="check-sub">12.24 저녁 계정 qolnpxsm7g로 신규 클립 게시(타겟 키워드 5개 해시태그 · 남해해온 장소 태그 · AI 활용). 1차(12.19)·2차(12.22)와 합쳐 목표 3건 모두 완료입니다.</div>
+        </div>
+        <span class="pill pill-green">완료</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>2. 대표 키워드 등록 (남해펜션 · 남해풀빌라 · 남해오션뷰펜션 · 남해독채펜션 · 남해가족펜션)</strong>
+          <div class="check-sub">정보 탭에 대표 키워드 항목이 없습니다. 5개를 등록해 주세요.</div>
+        </div>
+        <span class="pill pill-amber">이번 주</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>3. 연말·연초 예약 가능일 정리 — 12.31~1.3 · 1.9 · 1.15~16 불가</strong>
+          <div class="check-sub">12.31~1.2는 연말 성수기 수요가 있는 날입니다. 운영이 가능하면 사장님센터 &gt; 예약 관리에서 예약 가능일로 열어 주세요.</div>
+        </div>
+        <span class="pill pill-amber">이번 주</span>
+      </div>
+      <div class="check-row">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>4. 사장님센터 &gt; 통계 &gt; 유입 키워드 확인해 공유</strong>
+          <div class="check-sub">관리자 전용 유입 키워드 데이터는 외부에서 볼 수 없습니다. 화면을 캡처해 주시면 3주차 리포트에 반영하겠습니다.</div>
+        </div>
+        <span class="pill pill-amber">3주차</span>
+      </div>
+      <div class="check-row" style="border-bottom:none">
+        <div class="chk"></div>
+        <div style="flex:1">
+          <strong>5. 리뷰 2건 보강</strong>
+          <div class="check-sub">방문자 1·블로그 1로 그대로입니다. 숙박 후 리뷰 요청을 이어 가 주세요.(방문자 사진은 22장으로 활발합니다)</div>
+        </div>
+        <span class="pill pill-amber">3주차</span>
+      </div>
+    </div>
+
+    <div class="footer-banner">
+      <h3>2주차 클립 목표 3건을 모두 채웠고, 네이버 예약도 연말·연초 정상적으로 열려 있습니다. 이번 주에는 대표 키워드 등록과 연말·연초 예약 가능일 정리만 해 주세요.</h3>
+      <p>수정 상태를 캡처해 주시면 바로 다음 리포트에 반영하겠습니다. 진행하다 막히시면 카톡·전화 주세요.</p>
+    </div>
+
+    <div class="footer-meta">
+      <span>(주)본질을더하다 본부장</span>
+      <span>2026.12.25 오전 9시 48분~9시 54분 · 2주차 리포트 (화면 캡처 09:48~09:54 · 검색량 09:50 재조회 기준)</span>
+    </div>
+  </div>
+</body>
+</html>
